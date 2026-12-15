@@ -7,8 +7,9 @@
   if(reduce.matches||window.matchMedia('(max-width: 600px)').matches)return;
   const h1=wrap.querySelector('h1'),lens=wrap.querySelector('.lens'),inner=lens&&lens.querySelector('.lens-inner');
   if(!h1||!inner)return;
-  const clone=h1.cloneNode(true);
-  clone.removeAttribute('id');
+  const clone=document.createElement('div');
+  clone.className='lens-h1';
+  clone.innerHTML=h1.innerHTML;
   inner.appendChild(clone);
   const S=1.45;
   let W=0,H=0,D=0,x=0,y=0,tx=0,ty=0,pointer=false,visible=true,t0=performance.now();
