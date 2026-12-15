@@ -935,3 +935,39 @@ p{color:inherit}
 /* 2.5.8: bigger targets for small text links */
 .footer-bottom a,.nav-links a{display:inline-flex;align-items:center;min-height:44px}
 .footer-links a{display:inline-flex;align-items:center;min-height:32px}
+
+/* =========================================================
+   v10 · Services page on glass: lit shapes behind frosted cards,
+   and a stronger grain you can see.
+   ========================================================= */
+.svc-glass{
+  --jar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='15' width='13' height='70' rx='3' fill='%23C2BCAE'/%3E%3Cpath fill='%23DCD6CA' d='M24 32H29C42 32 39 10 53 10H62C84 10 95 24 95 50C95 76 84 90 62 90H53C39 90 42 68 29 68H24Z'/%3E%3C/svg%3E");
+  background-color:var(--bone);
+  background-image:
+    radial-gradient(420px 420px at 8% 12%,rgba(212,240,60,.62),transparent 70%),
+    radial-gradient(360px 360px at 96% 46%,rgba(212,240,60,.5),transparent 70%),
+    radial-gradient(300px 300px at 70% 82%,rgba(94,91,85,.22),transparent 70%),
+    var(--jar),var(--jar);
+  background-size:100% 1500px,100% 1500px,100% 1500px,520px 520px,440px 440px;
+  background-position:0 0,0 0,0 0,calc(100% + 160px) 260px,-150px 980px;
+  background-repeat:repeat-y,repeat-y,repeat-y,no-repeat,no-repeat}
+.svc-glass::before{display:none}
+.svc-glass .container{position:relative;z-index:1;
+  background-image:var(--jar),var(--jar);background-size:480px 480px,400px 400px;background-repeat:no-repeat;
+  background-position:calc(100% + 140px) 2200px,-140px 3400px}
+.svc-glass .service-block{
+  background:
+    radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.7),transparent 45%),
+    linear-gradient(150deg,rgba(255,255,255,.5),rgba(255,255,255,.16));
+  border:1px solid rgba(255,255,255,.92);border-radius:28px;
+  -webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.35),0 30px 70px rgba(11,11,11,.08)}
+.svc-glass .service-block li{border-bottom-color:rgba(11,11,11,.08)}
+.svc-glass .service-block .btn-secondary{background:rgba(255,255,255,.45);border-color:rgba(11,11,11,.18)}
+.section.bone.svc-glass::after{opacity:.2;mix-blend-mode:multiply;background-size:180px 180px}
+@media (max-width:600px){
+  .svc-glass{background-size:100% 1300px,100% 1300px,100% 1300px,340px 340px,300px 300px;
+    background-position:0 0,0 0,0 0,calc(100% + 150px) 300px,-130px 1100px}
+  .svc-glass .container{background-size:320px 320px,300px 300px;background-position:calc(100% + 140px) 2600px,-130px 4300px}
+  .svc-glass .service-block{-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+}
