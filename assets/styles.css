@@ -1022,3 +1022,4 @@ p{color:inherit}
 .send-panel .form-status.failure{color:#FF9B8F}
 .send-panel .form-status a{color:var(--firefly);text-decoration:underline}
 @media (max-width:700px){.send-options{grid-template-columns:1fr}.field.send-panel{padding:20px 16px}.send-btn{padding:12px 14px;gap:12px}}
+.trust-row .yrs{color:var(--fg,#F3F1EC);font-weight:700}
