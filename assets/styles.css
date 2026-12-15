@@ -638,3 +638,87 @@ p{color:inherit}
 .team-card img{border-radius:50%;background:transparent;width:86%;margin:8px auto 20px}
 .founder-tag{top:18px;left:18px}
 @media (max-width:600px){.crew-faces span:nth-child(n+8):not(.more){display:none}}
+
+/* =========================================================
+   v5 · Clean mobile. On phones: one idea per screen,
+   simple lists, generous space; glass only on the top bar.
+   ========================================================= */
+@media (max-width:600px){
+  :root{--section:88px;--gutter:22px}
+  /* quiet backgrounds */
+  .section::before,.site-footer::before,.page-hero::after,.hero::before{display:none}
+  .section:not(.bone):not(.lit)::after,.hero::after,.site-footer::after,.page-hero::before{opacity:.05}
+  .bone.section::after,.lit.section::after{opacity:.3}
+  /* every glass box becomes plain, open layout */
+  .g-panel,.jar-lab-form,.compare-card,.step,.step+.step,.team-card,.cta-banner,.note-card,.about-columns article,
+  .service-block,.blog-feature,.blog-grid,.contact-card,.form-card,.legal-copy,.team-crew{
+    background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
+  h2{font-size:38px;letter-spacing:-.045em}
+  .section-heading{margin-bottom:36px;gap:14px}
+  .section-heading>p:not(.eyebrow),.lead{font-size:17px}
+
+  /* hero */
+  .hero{padding:124px 0 72px}
+  .hero-content{gap:22px}
+  .hero h1{font-size:56px;line-height:.92}
+  .hero-copy{font-size:17px}
+  .button-row{flex-direction:column;gap:10px}
+  .button-row .btn{width:100%}
+  .trust-row{border:0;padding:0;font-size:13px}
+  .trust-row span:first-child{display:none}
+  .orbit,.glass-disc,.hero-card{display:none}
+  .hero-art{width:58vw;margin:48px auto 0;animation:none}
+
+  /* services: a simple list */
+  .stack-mark{display:none}
+  .stack-col{padding:0;border-top:1px solid var(--bone)}
+  .stack-card{position:relative;top:auto;min-height:0;margin:0;padding:22px 0;border-radius:0;gap:8px;
+    background:none;border:0;border-bottom:1px solid #2A2A29;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;opacity:1;transform:none}
+  .stack-card h3{font-size:24px}
+  .stack-card p{font-size:15px;color:var(--ash)}
+  .stack-card .text-link{font-size:14px}
+  .chip{padding:4px 8px;font-size:10px}
+  .stack-intro{gap:14px;margin-bottom:28px}
+
+  /* jar lab */
+  .jar-lab-grid{gap:28px}
+  .jar-lab-output{min-height:240px;border-radius:16px}
+  .jar-lab-output::after{display:none}
+
+  /* why */
+  .compare-grid{gap:44px}
+  .compare-list li{font-size:16px;padding:14px 0}
+
+  /* process: compact rows */
+  .steps{grid-template-columns:1fr;gap:0;border-top:1px solid var(--fg)}
+  .step,.step+.step{display:grid;grid-template-columns:64px 1fr;column-gap:12px;padding:20px 0;border-bottom:1px solid var(--rule);margin:0}
+  .step-num{grid-row:span 2;font-size:36px;margin:0}
+  .step h3{font-size:20px}
+  .step p{font-size:15px}
+
+  /* team */
+  .team-track{grid-template-columns:1fr 1fr;gap:16px 14px}
+  .team-card{padding:0;gap:2px}
+  .team-card img{width:100%;margin:0 0 14px}
+  .team-card h3,.team-card p,.team-link{margin-left:0}
+  .founder-tag{display:none}
+  .team-crew{grid-column:1/-1;border-top:1px solid #2A2A29;padding-top:24px;margin-top:8px;gap:4px}
+  .crew-label{display:none}
+  .crew-num{font-size:56px;margin:0}
+  .crew-sub{font-size:17px;margin-bottom:16px}
+  .crew-faces{display:none}
+  .crew-roles li{font-size:13px;padding:6px 12px}
+
+  /* closing band */
+  .cta-banner h2{font-size:48px}
+  .cta-banner .btn{width:100%}
+  .cta-points p{font-size:15px}
+
+  /* inner pages */
+  .service-block{padding:40px 0;border-top:1px solid var(--rule);margin:0}
+  .blog-feature{padding:0 0 32px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+  .contact-card,.form-card{border-top:1px solid var(--fg);padding-top:20px}
+
+  /* footer */
+  .site-footer>.container{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;width:100%;padding:0 22px}
+}
