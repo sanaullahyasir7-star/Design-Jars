@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -R about assets blog contact services _site/
-          cp index.html 404.html privacy.html terms.html robots.txt sitemap.xml CNAME _site/
+          cp index.html 404.html privacy.html terms.html robots.txt sitemap.xml CNAME google*.html _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
