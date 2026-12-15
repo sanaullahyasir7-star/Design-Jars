@@ -888,3 +888,39 @@ p{color:inherit}
   .service-block,.note-card,.about-columns article{animation:none!important;opacity:1;transform:none}
   .mobile-menu a:not(.btn),.mm-extra{opacity:1;transform:none;transition:none}
 }
+
+/* =========================================================
+   v8 · Phones: the comparison, face to face
+   ========================================================= */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.m-compare,.m-txt{display:none}
+@media (max-width:600px){
+  .d-txt{display:none}.m-txt{display:inline}
+  .compare-grid{display:none}
+  .m-compare{display:block}
+  .vs-heads{position:sticky;top:70px;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 -22px 2px;padding:8px 22px 10px;background:linear-gradient(rgba(11,11,11,.96) 75%,rgba(11,11,11,0))}
+  .vs-h{height:64px;border-radius:18px;padding:0 14px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+  .vs-heads .vs-them{color:var(--ash);background:rgba(28,28,27,.72);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  .vs-heads .vs-us{color:var(--black);background:var(--firefly);box-shadow:0 10px 30px rgba(212,240,60,.25)}
+  .vs-heads .vs-us svg{fill:var(--black);flex:none}
+  .vs-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .vs-row{border-radius:20px;padding:10px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+  .vs-topic{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ash);text-align:center;margin:2px 0 8px}
+  .vs-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vs-cell{position:relative;min-height:58px;margin:0;border-radius:13px;padding:10px 10px 10px 34px;font-size:14px;line-height:1.3;display:flex;align-items:center}
+  .vs-cell.vs-them{color:#8F8B82;background:rgba(0,0,0,.25);text-decoration:line-through;text-decoration-color:rgba(168,163,152,.5)}
+  .vs-cell.vs-us{color:var(--bone);font-weight:600;background:rgba(212,240,60,.1);border:1px solid rgba(212,240,60,.35)}
+  .vs-ic{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;text-decoration:none}
+  .vs-them .vs-ic{background:rgba(255,255,255,.08);color:#8F8B82}
+  .vs-us .vs-ic{background:var(--firefly);color:var(--black)}
+  .vs-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    font-size:10px;font-weight:700;color:var(--bone);background:var(--graphite);border:1px solid rgba(255,255,255,.2)}
+  .vs-cta{margin-top:16px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-weight:600;font-size:15px;color:var(--bone);
+    text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+  .vs-cta span{color:var(--firefly)}
+  @supports (animation-timeline:view()){
+    .vs-row{animation:dj-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+@media (max-width:600px) and (prefers-reduced-motion:reduce){.vs-row{animation:none!important;opacity:1;transform:none}}
