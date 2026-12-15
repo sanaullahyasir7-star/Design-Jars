@@ -1168,3 +1168,39 @@ p{color:inherit}
 @media (max-width:800px){.faq-wrap{grid-template-columns:1fr}.faq-side{position:static}}
 @media (max-width:560px){.promise-grid{grid-template-columns:1fr}.pm{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:18px}.pm-ic{grid-row:span 2;margin:0}.faq-i summary{font-size:16px;padding:16px 18px}.faq-a{padding:0 18px 18px}}
 @media (prefers-reduced-motion:reduce){.faq-i[open] .faq-a{animation:none}.faq-x,.faq-x::after{transition:none}}
+/* v18: contact on glass + plan links */
+.contact-glass .contact-card,.contact-glass .form-card{
+  background:radial-gradient(120% 70% at 0% 0%,rgba(255,255,255,.7),transparent 45%),linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.18));
+  border:1px solid rgba(255,255,255,.92);border-radius:28px;-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);
+  box-shadow:inset 0 1px 0 #fff,0 30px 70px rgba(11,11,11,.08)}
+.contact-glass .contact-card{align-self:start;position:sticky;top:110px}
+.next-steps{list-style:none;margin:18px 0 28px;padding:0;display:grid;gap:4px;counter-reset:none}
+.next-steps li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(11,11,11,.08)}
+.next-steps li:last-child{border-bottom:0}
+.next-steps li>span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--firefly);font-weight:700;font-size:14px}
+.next-steps b{display:block;font-size:16px;letter-spacing:-.01em}
+.next-steps p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.direct-t{margin-top:8px}
+.field-hint{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.field-hint a{text-decoration:underline;text-underline-offset:3px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.plan-chip{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:8px 16px 8px 10px;border-radius:999px;background:var(--black);color:var(--bone);font-size:14px}
+.plan-chip[hidden]{display:none}
+.plan-chip span{padding:4px 10px;border-radius:999px;background:var(--firefly);color:var(--black);font-weight:700;font-size:12px}
+.send-btn.is-sending{opacity:.6;pointer-events:none}
+.send-btn:disabled{cursor:wait}
+.sent-ok{display:grid;gap:6px;outline:none;animation:faq-in .5s cubic-bezier(.2,.8,.2,1)}
+.sent-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--firefly);color:var(--black);font-size:26px;font-weight:700;margin-bottom:8px}
+.sent-ok a,.sent-ok b{color:var(--firefly)}
+.sent-ok a{text-decoration:underline}
+.pc-tiers .tier{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;color:inherit;border-radius:10px;transition:color .2s,padding .25s}
+.pc-tiers li:has(.tier){padding:0}
+.pc-tiers .tier{padding:12px 0}
+.pc-tiers .tier>span:first-child{color:var(--ash);margin-right:auto;transition:color .2s}
+.tier-go{color:var(--firefly);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;margin-left:-4px}
+.pc-tiers .tier:hover>span:first-child,.pc-tiers .tier:focus-visible>span:first-child{color:var(--bone)}
+.pc-tiers .tier:hover .tier-go,.pc-tiers .tier:focus-visible .tier-go{opacity:1;transform:none}
+.pc-tiers .tier:focus-visible{outline:2px solid var(--firefly);outline-offset:2px}
+@media (hover:none){.tier-go{opacity:.8;transform:none}}
+@media (max-width:900px){.contact-glass .contact-card{position:static}}
+.contact-glass .contact-btn span:not(.ci){font-size:clamp(17px,1.5vw,21px);overflow-wrap:normal;word-break:normal}
