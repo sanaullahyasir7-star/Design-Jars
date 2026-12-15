@@ -52,3 +52,15 @@
   }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
   io.observe(sec.querySelector('.pc-grid'));
 })();
+/* Services pricing strip: match visitor currency */
+(() => {
+  const p = document.querySelector('.pr-strip-p');
+  if (!p) return;
+  let cur = 'usd';
+  try {
+    const saved = localStorage.getItem('dj-cur');
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    cur = saved || ((tz === 'Europe/London' || /^en-GB/i.test(navigator.language || '')) ? 'gbp' : 'usd');
+  } catch (e) {}
+  p.textContent = (cur === 'gbp' ? '£' : '$') + Number(p.dataset[cur]).toLocaleString('en-US');
+})();

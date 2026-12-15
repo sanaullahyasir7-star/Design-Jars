@@ -1120,3 +1120,17 @@ p{color:inherit}
 .pricing.pr-ready .pc-custom,.pricing.pr-ready .pr-terms{opacity:0;transform:translateY(24px);transition:opacity .8s ease .7s,transform .8s cubic-bezier(.2,.8,.2,1) .7s}
 .pricing.pr-on .pc-custom,.pricing.pr-on .pr-terms{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.pc.feat::before,.pc.feat::after,.pc-badge{animation:none}.pricing.pr-ready .pc,.pricing.pr-ready .pc-inc li,.pricing.pr-ready .pc-custom,.pricing.pr-ready .pr-terms{opacity:1;transform:none;filter:none;transition:none}.pricing.pr-ready .pc-inc svg path{stroke-dashoffset:0}}
+/* v16: pricing page + services strip */
+.pricing-page{padding-top:calc(clamp(80px,10vw,152px) + 40px)}
+.pr-title{font-size:clamp(48px,6.4vw,96px);line-height:.92;letter-spacing:-.055em;margin:12px 0 0}
+.pr-strip-sec{padding:clamp(40px,5vw,72px) 0}
+.pr-strip{display:flex;align-items:center;gap:24px;padding:22px 28px;border-radius:24px;color:var(--bone);
+  background:linear-gradient(120deg,rgba(212,240,60,.12),rgba(255,255,255,.03) 50%);border:1px solid rgba(212,240,60,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 60px rgba(212,240,60,.08);transition:transform .3s,border-color .3s}
+.pr-strip:hover{transform:translateY(-3px);border-color:rgba(212,240,60,.7)}
+.pr-strip-k{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--firefly)}
+.pr-strip-t{font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.02em}
+.pr-strip-t b{color:var(--firefly)}
+.pr-strip-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--firefly);color:var(--black);font-weight:700;white-space:nowrap}
+@media (max-width:700px){.pr-strip{flex-direction:column;align-items:flex-start;gap:12px;padding:22px}.pr-strip-go{margin-left:0;width:100%;justify-content:space-between}}
+@media (min-width:701px) and (max-width:1240px){.pc-badge{position:static;align-self:flex-start;margin-bottom:14px}}
