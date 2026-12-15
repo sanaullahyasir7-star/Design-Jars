@@ -33,7 +33,7 @@ if(r.ok&&String(d.success)==='true'){const panel=form.querySelector('.send-panel
   const btns = box.querySelectorAll('button');
   const fmt = n => Number(n).toLocaleString('en-US');
   let cur = 'usd';
-  const paint = () => sec.querySelectorAll('.pz[data-usd]').forEach(el => {
+  const paint = () => document.querySelectorAll('.pz[data-usd]').forEach(el => {
     el.querySelector('.cur').textContent = cur === 'gbp' ? '\u00a3' : '$';
     el.querySelector('.amt').textContent = fmt(el.dataset[cur]);
   });
@@ -42,7 +42,7 @@ if(r.ok&&String(d.success)==='true'){const panel=form.querySelector('.send-panel
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === c)));
     try { localStorage.setItem('dj-cur', c); } catch (e) {}
     if (!animate || reduce) return paint();
-    const els = sec.querySelectorAll('.pz[data-usd]');
+    const els = document.querySelectorAll('.pz[data-usd]');
     els.forEach(el => el.classList.add('swap'));
     setTimeout(() => { paint(); els.forEach(el => el.classList.remove('swap')); }, 220);
   };
