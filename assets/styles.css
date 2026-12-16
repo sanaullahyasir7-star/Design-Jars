@@ -1400,3 +1400,17 @@ a:hover .arr svg+svg,button:hover .arr svg+svg,a:focus-visible .arr svg+svg{tran
 .text-link::after,.mobile-menu a:not(.btn)::after{content:"";width:.95em;height:.95em;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 8h9.2' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 8 9.6 4.4v7.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1.5 8h9.2' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M14.5 8 9.6 4.4v7.2z'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:900px){.mobile-menu a:not(.btn)::after{width:20px;height:20px;background:var(--ash)}}
 .mobile-menu .mm-extra a::after{content:none}
+/* v22 · Restaurants */
+.rs-grid{margin-top:clamp(28px,4vw,48px)}
+.rs-card .wk-body{display:flex;flex-direction:column;height:100%;padding:clamp(22px,2.4vw,30px)}
+.rs-card h3{font-size:clamp(22px,2vw,26px);letter-spacing:-.03em;line-height:1.15;margin:0 0 10px}
+.rs-list{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid rgba(11,11,11,.12);display:grid;gap:8px;font-size:15px}
+.rs-list li{display:flex;gap:10px;align-items:baseline}
+.rs-list li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--firefly);box-shadow:0 0 0 3px rgba(212,240,60,.25);transform:translateY(-1px)}
+.rs-price{margin:18px 0 0;font-size:14px;color:var(--stone)}
+.rs-price b{color:var(--black);font-size:17px}
+.rs-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:auto;padding-top:14px}
+.rs-more{font-size:14px;color:var(--stone);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.rs-more:hover{color:var(--black)}
+.wp-hero .wp-btns .btn-glass .arr,.wp-hero .btn-primary .arr{background:var(--black);color:var(--firefly)}
+@media (max-width:900px){.rs-grid .rs-card{grid-column:1/-1}}
