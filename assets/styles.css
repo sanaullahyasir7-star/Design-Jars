@@ -1443,3 +1443,13 @@ a:hover .arr svg+svg,button:hover .arr svg+svg,a:focus-visible .arr svg+svg{tran
   .footer-grid>div:last-child{grid-column:1/-1}
   .m-hero-card{background:rgba(16,16,15,.8)}
 }
+/* v25 · Buying help on restaurants, apps, branding */
+.wk-c6{grid-column:span 6}
+.rs-card .wp-num{margin:0 0 6px}
+.rs-price .pz,.rs-price .pz .cur,.rs-price .pz .amt{font:inherit;color:inherit;letter-spacing:inherit}
+.wp-h3{margin:0;font-size:clamp(30px,3.2vw,46px);line-height:1;letter-spacing:-.04em;font-weight:700}
+.wk-head+.wp-list{margin-top:clamp(24px,3vw,40px)}
+.rs-math{margin-top:clamp(28px,4vw,48px)}
+.rs-math p:not(.eyebrow){max-width:70ch;margin:16px 0 0;color:var(--stone)}
+.rs-math b{color:var(--black)}
+@media (max-width:900px){.wk-c6{grid-column:1/-1}}
