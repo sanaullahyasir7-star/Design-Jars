@@ -24,9 +24,11 @@
     hero.addEventListener('pointermove',e=>{const r=h1.getBoundingClientRect();pointer=true;tx=e.clientX-r.left-D/2;ty=e.clientY-r.top-D/2},{passive:true});
     hero.addEventListener('pointerleave',()=>{pointer=false},{passive:true});
   }
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(hero);
+  let running=true;
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!running){running=true;requestAnimationFrame(frame)}}).observe(hero);
   const frame=t=>{
-    if(visible){
+    if(!visible){running=false;return}
+    {
       if(!pointer){[tx,ty]=auto(t)}
       const k=pointer?.14:.05;
       x+=(tx-x)*k;y+=(ty-y)*k;
