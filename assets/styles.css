@@ -1514,3 +1514,13 @@ a:hover .arr svg+svg,button:hover .arr svg+svg,a:focus-visible .arr svg+svg{tran
   .ab-duo{gap:14px}.ab-crew{grid-template-columns:1fr;margin-top:14px;gap:16px}
   .ab-story p.ab-big{font-size:19px}.ab-story p:not(.eyebrow):not(.ab-big){font-size:17px}
 }
+
+/* Case study: brand look */
+.cs-look{position:relative;z-index:1;margin-top:80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cs-look h2{margin:0 0 18px;font-size:clamp(32px,3.6vw,48px);line-height:1;letter-spacing:-.03em;font-weight:800}
+.cs-look p{margin:0;font-size:18px;line-height:1.6;color:#3E3C38}
+.cs-swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:24px;overflow:hidden;border:1px solid rgba(11,11,11,.12)}
+.cs-sw{min-height:220px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;color:#172920;font-size:14px}
+.cs-sw b{font-size:16px}.cs-sw.on-dark{color:#fff}
+@media (max-width:900px){.cs-look{grid-template-columns:1fr}}
+@media (max-width:600px){.cs-swatches{grid-template-columns:1fr 1fr}.cs-sw{min-height:120px}}
