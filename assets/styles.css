@@ -372,7 +372,7 @@ p{color:inherit}
 
 /* hero: the tip, then the words rise */
 .headline{position:relative}
-.hero h1 .w,.lens-h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.hero h1 .w,.lens-h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em;padding-right:.08em;margin-right:-.08em}
 .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:dj-rise .9s cubic-bezier(.2,.8,.2,1) both}
 .hero h1 .w:nth-child(1)>span{animation-delay:.35s}
 .hero h1 .w:nth-child(2)>span{animation-delay:.43s}
