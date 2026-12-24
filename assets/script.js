@@ -76,6 +76,22 @@ if(r.ok&&String(d.success)==='true'){const panel=form.querySelector('.send-panel
   }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
   io.observe(sec.querySelector('.pc-grid'));
 })();
+/* Pages with prices but no currency toggle: match visitor currency */
+(() => {
+  if (document.querySelector('.pricing .cur-toggle')) return;
+  const els = document.querySelectorAll('.pz[data-gbp]');
+  if (!els.length) return;
+  let cur = 'usd';
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    cur = localStorage.getItem('dj-cur') || ((tz === 'Europe/London' || /^en-GB/i.test(navigator.language || '')) ? 'gbp' : 'usd');
+  } catch (e) {}
+  if (cur !== 'gbp') return;
+  els.forEach(el => {
+    el.querySelector('.cur').textContent = '\u00a3';
+    el.querySelector('.amt').textContent = Number(el.dataset.gbp).toLocaleString('en-US');
+  });
+})();
 /* Services pricing strip: match visitor currency */
 (() => {
   const p = document.querySelector('.pr-strip-p');
