@@ -1614,3 +1614,4 @@ a:hover .arr svg+svg,button:hover .arr svg+svg,a:focus-visible .arr svg+svg{tran
 @media (max-width:640px){.rb-img{border-radius:20px}}
 @media (min-width:901px){.bl-grid.six .bl-card:nth-child(n+7){grid-column:span 3}}
 .wp-info>p a{color:var(--black);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.rs-card .wk-desc a,.sv-get-i p a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
