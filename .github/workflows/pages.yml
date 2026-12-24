@@ -24,13 +24,15 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare site files
         run: |
           mkdir -p _site
           cp -R about assets blog contact pricing restaurants services work _site/
-          cp index.html 404.html privacy.html terms.html robots.txt sitemap.xml site.webmanifest favicon.ico CNAME google*.html _site/
+          cp index.html 404.html privacy.html terms.html robots.txt sitemap.xml site.webmanifest favicon.ico CNAME google*.html indexnow-*.txt _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -38,3 +40,12 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell Bing which pages changed (IndexNow)
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          git diff --name-only --diff-filter=AM HEAD^ HEAD -- '*index.html' \
+            | sed -E 's#(^|/)index\.html$#\1#; s#^#https://designjars.com/#' > urls.txt
+          [ -s urls.txt ] || exit 0
+          jq -Rn '{host:"designjars.com", key:"1be8976ca36ef58200d1f073dae8bc16", keyLocation:"https://designjars.com/indexnow-1be8976ca36ef58200d1f073dae8bc16.txt", urlList:[inputs]}' urls.txt \
+            | curl -sS --max-time 30 -w 'IndexNow: %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @- https://api.indexnow.org/indexnow
