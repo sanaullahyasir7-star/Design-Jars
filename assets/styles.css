@@ -1466,3 +1466,51 @@ a:hover .arr svg+svg,button:hover .arr svg+svg,a:focus-visible .arr svg+svg{tran
 @media (max-width:600px){.vs-row{background-color:var(--frost)}.section.lit:not(.svc-glass) .cta-banner{background:none}}
 .jar-lab-output{background-color:rgba(55,54,52,.98)}
 .btn-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(30,30,29,.92)}
+
+/* Home: tighter services stack. Solid, because the cards slide over each other */
+.section:not(.svc-glass).section .stack-card{background-color:#1D1D1C}
+@media (min-width:601px){.stack-card{min-height:228px;margin-bottom:40px}}
+@media (max-width:600px){
+  .stack-card{min-height:0;margin-bottom:22px;padding:20px}
+  .stack-card .stack-top h3{margin-top:18px}
+  .wk-home .wk-card.wk-c4{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:center;gap:16px;padding:14px;border-radius:24px}
+  .wk-home .wk-c4 .wk-shot{aspect-ratio:1;border-radius:16px}
+  .wk-home .wk-c4 .wk-body{padding:0}.wk-home .wk-c4 h3{font-size:24px}.wk-home .wk-c4 .wk-link{margin-top:0}
+  .wk-home .wk-more{gap:14px 18px;padding:22px}.wk-home .wk-plus{display:none}.wk-home .wk-more .wk-link{margin:0}
+  .wk-home .wk-grid{gap:16px}
+  .rv-home .rv-card{gap:24px;padding:26px}.rv-home .rv-grid{gap:16px;margin-top:28px}.rv-home .rv-side{gap:16px}
+}
+.in-link{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+
+/* About */
+.ab-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:20px clamp(28px,5vw,72px);margin:8px 0 0}
+.ab-stats div{display:flex;flex-direction:column-reverse;gap:6px}
+.ab-stats dd{margin:0;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:800;letter-spacing:-.045em}
+.ab-stats div:first-child dd{color:var(--firefly)}
+.ab-stats dt{font-size:15px;color:var(--ash)}
+.page-hero+.ab-people{padding-top:clamp(40px,5vw,72px)}
+.ab-duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ab-card{display:grid;grid-template-columns:minmax(120px,42%) minmax(0,1fr);gap:clamp(18px,2.4vw,36px);align-items:center;padding:clamp(20px,2.4vw,34px);border-radius:28px;
+  background:linear-gradient(150deg,rgba(255,255,255,.05),rgba(255,255,255,0)),var(--frost);border:1px solid var(--g-line);box-shadow:inset 0 1px 0 var(--g-hi)}
+.ab-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;filter:grayscale(1) contrast(1.08)}
+.ab-card h3{font-size:clamp(24px,2.3vw,34px);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+.ab-card p{margin:12px 0 0;font-size:16px;color:var(--ash)}
+.ab-card .ab-role{margin-top:8px;color:var(--firefly);font-weight:600}
+.ab-card .team-link{margin:16px 0 0}
+.ab-crew{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 32px;align-items:center}
+.ab-crew .crew-sub{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em}
+.ab-note{margin:8px 0 0;color:var(--ash)}
+.ab-crew .crew-faces{margin:0}.ab-crew .crew-roles{grid-column:1/-1;margin:0}
+.ab-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,7vw,112px);align-items:center}
+.ab-jar svg{display:block;width:100%;max-width:440px;height:auto}
+.ab-story h2{margin:14px 0 26px}
+.ab-story p:not(.eyebrow){margin:0 0 16px;max-width:54ch;font-size:18px;line-height:1.6;color:#3E3C38}
+.ab-story p.ab-big{font-size:22px;line-height:1.45;color:var(--black);font-weight:500}
+@media (max-width:900px){.ab-duo,.ab-split{grid-template-columns:1fr}.ab-jar svg{max-width:200px}.ab-card{grid-template-columns:minmax(112px,220px) minmax(0,1fr)}}
+@media (max-width:600px){
+  .ab-stats{grid-template-columns:1fr 1fr;gap:22px}
+  .ab-card{grid-template-columns:112px minmax(0,1fr);gap:18px;border-radius:24px}
+  .ab-card p{font-size:15px}
+  .ab-duo{gap:14px}.ab-crew{grid-template-columns:1fr;margin-top:14px;gap:16px}
+  .ab-story p.ab-big{font-size:19px}.ab-story p:not(.eyebrow):not(.ab-big){font-size:17px}
+}
