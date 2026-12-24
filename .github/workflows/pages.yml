@@ -31,7 +31,7 @@ jobs:
       - name: Prepare site files
         run: |
           mkdir -p _site
-          cp -R about assets blog contact pricing restaurants services work _site/
+          cp -R about assets blog contact pricing restaurants services uk work _site/
           cp index.html 404.html privacy.html terms.html robots.txt sitemap.xml site.webmanifest favicon.ico CNAME google*.html indexnow-*.txt _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
